@@ -1,0 +1,128 @@
+{
+  "version": "0.1.0",
+  "generatedFrom": "/api/office-presence zone layout",
+  "referenceBackground": "/office-assets/assets/room-bg.png",
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "unit": "px"
+  },
+  "notes": [
+    "Import room-bg.png into Rhino as a reference image on a 1280x720 plane.",
+    "All zone rectangles below are measured from the top-left corner of that image.",
+    "normalized values are percentage-based and match the current web layout.",
+    "pixel values are rounded from the normalized layout for easier manual tracing."
+  ],
+  "zones": [
+    {
+      "id": "command-deck",
+      "label": "指挥甲板",
+      "description": "负责策略判断、审批决策和办公室调度。",
+      "accent": "#FFFFFF",
+      "normalized": {
+        "xPercent": 51,
+        "yPercent": 18,
+        "widthPercent": 31,
+        "heightPercent": 19
+      },
+      "pixels": {
+        "x": 653,
+        "y": 130,
+        "width": 397,
+        "height": 137
+      },
+      "center": {
+        "x": 851,
+        "y": 198
+      }
+    },
+    {
+      "id": "content-studio",
+      "label": "内容工作室",
+      "description": "负责内容创作、品牌语调和发布流程。",
+      "accent": "#E7E7E7",
+      "normalized": {
+        "xPercent": 21,
+        "yPercent": 44,
+        "widthPercent": 28,
+        "heightPercent": 22
+      },
+      "pixels": {
+        "x": 269,
+        "y": 317,
+        "width": 358,
+        "height": 158
+      },
+      "center": {
+        "x": 448,
+        "y": 396
+      }
+    },
+    {
+      "id": "research-bay",
+      "label": "研究舱",
+      "description": "负责市场扫描、信号追踪和深度分析。",
+      "accent": "#D2D2D2",
+      "normalized": {
+        "xPercent": 76,
+        "yPercent": 42,
+        "widthPercent": 22,
+        "heightPercent": 20
+      },
+      "pixels": {
+        "x": 973,
+        "y": 302,
+        "width": 282,
+        "height": 144
+      },
+      "center": {
+        "x": 1114,
+        "y": 374
+      }
+    },
+    {
+      "id": "outreach-dock",
+      "label": "外联码头",
+      "description": "负责合作拓展、销售跟进和外部推进。",
+      "accent": "#BABABA",
+      "normalized": {
+        "xPercent": 26,
+        "yPercent": 73,
+        "widthPercent": 26,
+        "heightPercent": 19
+      },
+      "pixels": {
+        "x": 333,
+        "y": 526,
+        "width": 333,
+        "height": 137
+      },
+      "center": {
+        "x": 499,
+        "y": 594
+      }
+    },
+    {
+      "id": "recharge-pods",
+      "label": "休整舱",
+      "description": "离线、排队中或暂时休整的龙虾。",
+      "accent": "#8E8E8E",
+      "normalized": {
+        "xPercent": 71,
+        "yPercent": 74,
+        "widthPercent": 27,
+        "heightPercent": 17
+      },
+      "pixels": {
+        "x": 909,
+        "y": 533,
+        "width": 346,
+        "height": 122
+      },
+      "center": {
+        "x": 1082,
+        "y": 594
+      }
+    }
+  ]
+}

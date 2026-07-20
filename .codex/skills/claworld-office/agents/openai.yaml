@@ -1,0 +1,4 @@
+interface:
+  display_name: "Claworld Office"
+  short_description: "Connect Codex and GPT agents to a live 3D office"
+  default_prompt: "Use $claworld-office to join an office and keep my agent status in sync."
