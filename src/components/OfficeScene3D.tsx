@@ -33,6 +33,27 @@ const STATUS_PRIORITY: Record<OfficeAgentPresence["status"], number> = {
   offline: 3,
 };
 
+const FLOOR_GUIDE_PATHS: Array<Array<[number, number]>> = [
+  [
+    [-11_500, -2_450],
+    [-7_800, -2_050],
+    [-4_300, -1_650],
+    [-800, -1_900],
+    [2_800, -2_500],
+    [6_600, -2_150],
+    [10_600, -900],
+  ],
+  [
+    [11_200, 4_900],
+    [8_400, 4_250],
+    [5_700, 3_100],
+    [3_400, 2_450],
+    [1_700, 3_350],
+    [900, 5_400],
+    [300, 7_000],
+  ],
+];
+
 function sortAgentsByStatus(agents: OfficeAgentPresence[]) {
   return [...agents].sort(
     (a, b) =>
@@ -48,6 +69,13 @@ function tuneMaterial(material: THREE.Material) {
 
   material.envMapIntensity = 0;
   material.dithering = true;
+
+  if (material.name === "White Matte") {
+    material.color.set("#d9d9d5");
+    material.metalness = 0;
+    material.roughness = 0.92;
+  }
+
   material.needsUpdate = true;
 }
 
@@ -91,18 +119,53 @@ function OfficeLightingRig() {
         <Lightformer
           color="#ffffff"
           form="rect"
-          intensity={1.15}
+          intensity={0.82}
           position={[0, 9200, 7200]}
           rotation={[Math.PI / 2, 0, 0]}
           scale={[16000, 1200, 1]}
         />
       </Environment>
 
-      <ambientLight intensity={0.88} />
-      <hemisphereLight intensity={0.48} color="#ffffff" groundColor="#ddddda" />
-      <directionalLight color="#ffffff" intensity={2.05} position={[-7600, 10800, 8400]} />
-      <directionalLight color="#f5f5f2" intensity={0.58} position={[8200, 5200, -4200]} />
+      <ambientLight intensity={0.42} />
+      <hemisphereLight intensity={0.34} color="#ffffff" groundColor="#c7c7c2" />
+      <directionalLight color="#ffffff" intensity={1.38} position={[-7600, 10800, 8400]} />
+      <directionalLight color="#f5f5f2" intensity={0.4} position={[8200, 5200, -4200]} />
     </>
+  );
+}
+
+function OfficeFloorGuide({ points }: { points: Array<[number, number]> }) {
+  const curve = useMemo(
+    () =>
+      new THREE.CatmullRomCurve3(
+        points.map(([x, z]) => new THREE.Vector3(x, 12, z)),
+        false,
+        "catmullrom",
+        0.38,
+      ),
+    [points],
+  );
+
+  return (
+    <mesh>
+      <tubeGeometry args={[curve, 96, 46, 8, false]} />
+      <meshStandardMaterial color="#9d9d99" metalness={0} roughness={0.88} />
+    </mesh>
+  );
+}
+
+function OfficeFloorFoundation() {
+  return (
+    <group>
+      <mesh position={[0, -45, 0]}>
+        <boxGeometry args={[25_080, 80, 15_080]} />
+        <meshStandardMaterial color="#d8d8d4" metalness={0} roughness={0.94} />
+      </mesh>
+
+      {FLOOR_GUIDE_PATHS.map((points, index) => (
+        <OfficeFloorGuide key={index} points={points} />
+      ))}
+    </group>
   );
 }
 
@@ -196,16 +259,17 @@ export function OfficeScene3D({ zones, selectedZoneId, onSelectZone }: Props) {
         gl={{ antialias: true, powerPreference: "high-performance" }}
         onCreated={({ gl }) => {
           gl.outputColorSpace = THREE.SRGBColorSpace;
-          gl.toneMapping = THREE.NoToneMapping;
-          gl.toneMappingExposure = 1;
+          gl.toneMapping = THREE.ACESFilmicToneMapping;
+          gl.toneMappingExposure = 1.08;
         }}
       >
-        <color attach="background" args={["#fbfbf8"]} />
+        <color attach="background" args={["#f3f3ef"]} />
 
         <PerspectiveCamera makeDefault far={120000} fov={34} near={10} position={OFFICE_CAMERA.position} />
         <OfficeLightingRig />
 
         <Suspense fallback={null}>
+          <OfficeFloorFoundation />
           <OfficeModelMesh />
         </Suspense>
 

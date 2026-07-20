@@ -8,20 +8,18 @@
 public/office-assets/models/claworld-office-20250606-latest.glb
 ```
 
-该文件由最新源模型 `20250606-claworld office.glb` 生成，保留有效材质与内嵌纹理，并使用 Meshopt 做网页压缩，大小约 31 MB。186 MB 的源文件不进入仓库，旧的现役 GLB 已删除。
+该文件由最新源模型 `20250606-claworld office.glb` 生成，保留全部 1558 个网格和 4 张内嵌纹理，仅使用 Meshopt 做网页压缩，大小约 35 MB。186 MB 的源文件不进入仓库，旧的现役 GLB 已删除。
 
 生成命令：
 
 ```bash
-npx -y @gltf-transform/cli optimize \
+npx -y @gltf-transform/cli meshopt \
   "20250606-claworld office.glb" \
   public/office-assets/models/claworld-office-20250606-latest.glb \
-  --compress meshopt \
-  --meshopt-level high \
-  --simplify false \
-  --palette false \
-  --texture-compress false
+  --level high
 ```
+
+源 GLB 没有导出图纸中的完整地板面。网页场景在 `OfficeScene3D.tsx` 中按模型的 25×15 米边界补充薄地台与弧形分区。
 
 ## 历史资产
 
