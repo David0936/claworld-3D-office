@@ -5,27 +5,14 @@
 网页只加载：
 
 ```text
-public/office-assets/models/claworld-office-optimized.glb
+public/office-assets/models/claworld-office-20250606-compressed.glb
 ```
 
-该文件由 `chloe-claworld-office-3.glb` 使用 glTF Transform 4.2.1 和 Meshopt 压缩生成，保留白色模型外观，大小约 35 MB。
-
-生成命令：
-
-```bash
-npx -y @gltf-transform/cli@4.2.1 optimize \
-  input.glb \
-  public/office-assets/models/claworld-office-optimized.glb \
-  --compress meshopt \
-  --meshopt-level high \
-  --simplify false \
-  --palette false \
-  --texture-compress false
-```
+该文件来自已确认的 `20250606-claworld office-compressed.glb`，包含完整材质与 3 张内嵌纹理，大小约 24 MB。旧的无材质 GLB 已从现役资产目录删除。
 
 ## 历史资产
 
-本地 `legacy/model-variants/` 保存了未压缩模型和旧版本；`legacy/static-viewer/` 保存旧的静态查看器。它们不参与运行，也被 `.gitignore` 排除。
+所有历史 GLB 已删除，项目内只保留上面的现役模型。`legacy/` 中的其他旧工具和静态查看器源码不参与运行，也被 `.gitignore` 排除。
 
 如需发布新的模型版本：
 

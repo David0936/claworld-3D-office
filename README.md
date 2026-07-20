@@ -88,7 +88,7 @@ OPENCLAW_GATEWAY_URL=http://127.0.0.1:18789
 └── legacy/                         # 本地历史归档，不参与运行和发布
 ```
 
-现役 3D 模型是 `public/office-assets/models/claworld-office-optimized.glb`，由正确的白色模型压缩生成，约 35 MB。历史模型和旧静态预览仅保留在本地 `legacy/`。
+现役 3D 模型是 `public/office-assets/models/claworld-office-20250606-compressed.glb`，包含完整材质与内嵌纹理，约 24 MB。项目内的历史 GLB 已全部删除。
 
 ## 验证
 
