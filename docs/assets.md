@@ -5,10 +5,23 @@
 网页只加载：
 
 ```text
-public/office-assets/models/claworld-office-20250606-compressed.glb
+public/office-assets/models/claworld-office-20250606-latest.glb
 ```
 
-该文件来自已确认的 `20250606-claworld office-compressed.glb`，包含完整材质与 3 张内嵌纹理，大小约 24 MB。旧的无材质 GLB 已从现役资产目录删除。
+该文件由最新源模型 `20250606-claworld office.glb` 生成，保留有效材质与内嵌纹理，并使用 Meshopt 做网页压缩，大小约 31 MB。186 MB 的源文件不进入仓库，旧的现役 GLB 已删除。
+
+生成命令：
+
+```bash
+npx -y @gltf-transform/cli optimize \
+  "20250606-claworld office.glb" \
+  public/office-assets/models/claworld-office-20250606-latest.glb \
+  --compress meshopt \
+  --meshopt-level high \
+  --simplify false \
+  --palette false \
+  --texture-compress false
+```
 
 ## 历史资产
 

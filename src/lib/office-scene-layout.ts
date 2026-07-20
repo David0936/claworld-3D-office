@@ -14,7 +14,7 @@ const SCENE_CENTER_X = 100_190.17;
 const SCENE_CENTER_Z = -10_393.12;
 const SCENE_MIN_Y = 0;
 
-export const OFFICE_MODEL_URL = "/office-assets/models/claworld-office-20250606-compressed.glb?v=20260720-2";
+export const OFFICE_MODEL_URL = "/office-assets/models/claworld-office-20250606-latest.glb?v=20260720-3";
 
 export const OFFICE_MODEL_TRANSFORM = {
   position: [-SCENE_CENTER_X, -SCENE_MIN_Y, -SCENE_CENTER_Z] as Vec3,
